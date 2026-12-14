@@ -9,6 +9,9 @@ the editor opens `/var/lib/code-server/workspace`. The terminal runs as
 the `code-server` user inside the stack and includes Git. The stack
 mounts no folders from the host or other stacks.
 
+Stop the stack before backing up its folder so the editor closes its
+settings databases and the terminal stops writing files.
+
 ## Who can use the editor
 
 By default, anyone who can reach the route can edit your files and run

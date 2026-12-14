@@ -22,6 +22,9 @@ let
   '';
 in
 {
+  # Login shells in the terminal take their PATH from the system profile.
+  programs.git.enable = true;
+
   users.groups.code-server = { };
   users.users.code-server = {
     isSystemUser = true;
