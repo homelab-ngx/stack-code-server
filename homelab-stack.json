@@ -1,0 +1,42 @@
+{
+  "$schema": "https://homelab-ngx.com/schema/stack-1.json",
+  "version": "1.1",
+  "name": "code-server",
+  "description": "Edit files and run a terminal in the browser, with a workspace inside the stack.",
+  "nixpkgs": "nixos-unstable",
+  "icon": "vscode",
+  "apps_pinned": true,
+  "services": [
+    {
+      "unit": "code-server.service",
+      "label": "code-server",
+      "description": "VS Code in the browser.",
+      "upstream": "https://github.com/coder/code-server",
+      "icon": "vscode"
+    }
+  ],
+  "grants": {
+    "routes": [{ "host": "code", "port": 8080 }]
+  },
+  "variables": [
+    {
+      "name": "PASSWORD",
+      "kind": "secret",
+      "description": "Password to open the editor. Leave it unset to open the editor without signing in."
+    }
+  ],
+  "backup": {
+    "folders": [
+      {
+        "label": "Workspace and editor settings",
+        "path": "/var/lib/code-server",
+        "exclude": [
+          { "pattern": "/.cache/**", "reason": "The editor rebuilds its cache." },
+          { "pattern": "/.local/share/code-server/coder-logs/**", "reason": "Server logs." },
+          { "pattern": "/.local/share/code-server/logs/**", "reason": "Editor logs." }
+        ]
+      }
+    ]
+  },
+  "health": { "http": { "port": 8080, "path": "/healthz" } }
+}
